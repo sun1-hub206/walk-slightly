@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b514c">
+<title>Walk Lightly · 九寨沟生态漫步</title>
+<style>
+:root{--deep:#073b38;--teal:#0b625a;--mint:#d9eee5;--cream:#f5f2e9;--ink:#17332f;--gold:#d8c49a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+.hero{min-height:92vh;display:flex;align-items:flex-end;padding:clamp(24px,6vw,56px);color:#fff;position:relative;overflow:hidden;background:linear-gradient(180deg,#1d3941 0%,#496b70 34%,#123e3a 72%,#062b27 100%)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 20%,#d6e0df88,transparent 26%),linear-gradient(140deg,transparent 40%,#092d2b99),linear-gradient(180deg,transparent 35%,#041f1dcc)}
+.mountains{position:absolute;inset:0;opacity:.8;background:linear-gradient(155deg,transparent 38%,#304c50 38.2% 48%,transparent 48.2%),linear-gradient(25deg,transparent 42%,#52696a 42.2% 55%,transparent 55.2%),linear-gradient(160deg,transparent 48%,#193e3c 48.2% 68%,transparent 68.2%)}
+.hero-content{position:relative;max-width:700px}.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:.85rem;opacity:.9}.hero h1{font-family:Georgia,serif;font-size:clamp(3.4rem,12vw,7rem);line-height:.92;margin:18px 0;font-weight:600}.hero p{font-size:clamp(1rem,3.5vw,1.25rem);line-height:1.6;max-width:560px;color:#f0f3ef}.sub-cn{color:#d7e5df!important}.btn{border:0;border-radius:999px;background:var(--teal);color:white;padding:16px 24px;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 8px 22px #082d2922}.btn:hover{filter:brightness(1.08)}.hero .btn{background:#0b625a;width:min(100%,520px);margin-top:16px}
+main{max-width:820px;margin:0 auto;padding:28px 18px 60px}.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;color:#52716a;font-size:.9rem;margin-bottom:14px}.progress{height:6px;background:#d6dfd6;border-radius:10px;overflow:hidden;margin-bottom:24px}.progress span{display:block;height:100%;background:#0b625a;width:0;transition:width .3s}
+.panel{background:white;border-radius:26px;padding:clamp(22px,5vw,36px);box-shadow:0 10px 35px #17332f0c}.station-tag{color:#66877b;font-size:.78rem;letter-spacing:.12em;font-weight:700}.panel h2{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3rem);margin:10px 0 12px;color:var(--deep)}.panel .desc{line-height:1.7;color:#526760}.choices{display:grid;gap:12px;margin:24px 0}.choice{width:100%;text-align:left;background:#f3f7f2;border:1.5px solid #dce8dd;border-radius:17px;padding:16px;cursor:pointer;color:var(--ink);font-size:1rem;transition:.15s}.choice strong{display:block;margin-bottom:5px}.choice span{font-size:.9rem;color:#5d746b;line-height:1.5}.choice:hover{border-color:#0b625a;transform:translateY(-1px)}.choice.selected{background:#e1f1e9;border-color:#0b625a;box-shadow:inset 0 0 0 1px #0b625a}.bottom{display:flex;justify-content:space-between;gap:12px;align-items:center}.btn.secondary{background:#e9eee7;color:#31564e;box-shadow:none}.btn:disabled{opacity:.35;cursor:not-allowed}.note{font-size:.83rem;color:#819087}.result{text-align:center}.score{font-family:Georgia,serif;font-size:4.5rem;color:var(--teal);margin:12px}.result ul{text-align:left;line-height:1.8;padding-left:22px}.result .btn{margin:8px}.foot{padding:26px 12px;text-align:center;color:#809087;font-size:.8rem}
+@media(min-width:700px){.hero{min-height:700px}.choices{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<section class="hero" id="welcome">
+ <div class="mountains"></div><div class="hero-content">
+  <div class="eyebrow">English class · Ecotourism</div>
+  <h1>Walk<br>Lightly</h1>
+  <p>A short walk through Jiuzhaigou. Every choice leaves a mark — or it doesn’t.</p>
+  <p class="sub-cn">不用注册。手机浏览器打开即可。六个站点，大约五分钟。</p>
+  <button class="btn" onclick="begin()">Begin the walk　→</button>
+ </div>
+</section>
+<main id="app" hidden>
+ <div class="topline"><span id="counter">STATION 01 / 06</span><span id="points">Footprint: 0</span></div>
+ <div class="progress"><span id="bar"></span></div>
+ <section class="panel" id="card"></section>
+</main>
+<footer class="foot">WALK LIGHTLY · A small ecotourism experience inspired by Jiuzhaigou</footer>
+<script>
+const stations=[
+{tag:"01 · ARRIVAL",title:"The Valley Entrance",cn:"抵达山谷",desc:"The valley is beautiful—and fragile. How will you begin your visit?",choices:[
+["Take the park shuttle","Use designated transport and save energy.","-2"],
+["Ask for a private car","Convenient, but adds more emissions.","+2"]]},
+{tag:"02 · THE TRAIL",title:"A Quiet Path",cn:"林间小径",desc:"A narrow path winds through the forest. What do you do?",choices:[
+["Stay on the marked trail","Protect plants and prevent soil erosion.","-2"],
+["Step off-trail for a photo","The shortcut may damage delicate vegetation.","+2"]]},
+{tag:"03 · THE LAKE",title:"Crystal-clear Water",cn:"清澈海子",desc:"The water looks almost unreal. You want to remember this moment.",choices:[
+["Take a photo from the boardwalk","Enjoy the view without disturbing the shore.","-1"],
+["Touch the water and feed fish","Wildlife and water quality can be harmed.","+3"]]},
+{tag:"04 · A SNACK BREAK",title:"Pack It In, Pack It Out",cn:"休息与垃圾",desc:"You finish a snack. There is no bin nearby.",choices:[
+["Carry the wrapper to a bin","Leave no trace behind.","-2"],
+["Leave it beside the path","Litter can harm animals and spoil the landscape.","+3"]]},
+{tag:"05 · WILDLIFE",title:"A Wild Encounter",cn:"偶遇野生动物",desc:"You spot an animal among the trees. It looks toward you.",choices:[
+["Observe quietly from a distance","Respect wildlife and its natural behavior.","-2"],
+["Move closer for a selfie","Getting too close can stress the animal.","+2"]]},
+{tag:"06 · DEPARTURE",title:"Leave Only Footprints",cn:"离开时刻",desc:"Your walk is almost over. What final choice will you make?",choices:[
+["Share a responsible-travel tip","Encourage others to protect this place.","-2"],
+["Keep the visit just for yourself","No harm done, but the message stays unshared.","+0"]]}
+];
+let step=0,score=0,answers=[];
+function begin(){document.getElementById('welcome').hidden=true;document.getElementById('app').hidden=false;render();}
+function render(){
+ const s=stations[step];document.getElementById('counter').textContent=`STATION ${String(step+1).padStart(2,'0')} / 06`;
+ document.getElementById('points').textContent=`Footprint: ${score>0?'+':''}${score}`;
+ document.getElementById('bar').style.width=((step)/6*100)+'%';
+ const card=document.getElementById('card');
+ card.innerHTML=`<div class="station-tag">${s.tag}</div><h2>${s.title}</h2><div style="color:#8ba096;font-weight:600">${s.cn}</div><p class="desc">${s.desc}</p><div class="choices">${s.choices.map((c,i)=>`<button class="choice" onclick="choose(${i})"><strong>${c[0]}</strong><span>${c[1]}</span></button>`).join('')}</div><div class="bottom"><span class="note">Choose what you would do.</span><button class="btn" id="next" disabled onclick="next()">Continue →</button></div>`;
+}
+function choose(i){const buttons=document.querySelectorAll('.choice');buttons.forEach((b,j)=>b.classList.toggle('selected',j===i));document.getElementById('next').disabled=false;answers[step]=i;}
+function next(){const c=stations[step].choices[answers[step]];score+=Number(c[2]);step++;if(step<6)render();else finish();}
+function finish(){
+ document.getElementById('bar').style.width='100%';document.getElementById('counter').textContent='WALK COMPLETE · 06 / 06';document.getElementById('points').textContent=`Footprint: ${score>0?'+':''}${score}`;
+ let title,copy;if(score<=-7){title="A Gentle Guardian";copy="Your choices show thoughtful care for this fragile valley. Keep walking lightly!";}else if(score<=0){title="A mindful traveler";copy="You made many considerate choices. Small actions add up."; }else if(score<=5){title="Room to grow";copy="Some choices left a heavier mark. Next time, try a few low-impact alternatives."; }else{title="A heavier footprint";copy="This journey is a chance to learn. Choose trails, wildlife respect, and waste-free habits next time.";}
+ document.getElementById('card').innerHTML=`<div class="result"><div class="station-tag">YOUR JOURNEY · 结果</div><h2>${title}</h2><div class="score">${score>0?'+':''}${score}</div><p class="desc">${copy}</p><h3>Remember these three habits</h3><ul><li>Stay on marked paths and boardwalks.</li><li>Take all waste with you; never feed wildlife.</li><li>Choose shared transport and respect the quiet.</li></ul><p class="desc">“Take only photos, leave only footprints.”</p><button class="btn" onclick="restart()">Walk again ↻</button><button class="btn secondary" onclick="shareResult()">Share result</button></div>`;
+}
+function restart(){step=0;score=0;answers=[];render();}
+function shareResult(){const text=`I completed Walk Lightly · Jiuzhaigou Ecotourism! My footprint score: ${score}. Take only photos, leave only footprints.`;if(navigator.share)navigator.share({title:"Walk Lightly",text});else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert("Result copied!"));else alert(text);}
+</script>
+</body></html>
